@@ -18,7 +18,7 @@
   },
   "build": {
     "appId": "fr.brangerieauthibaud.medias-rename",
-    "productName": "Médias Rename",
+    "productName": "Medias Rename",
     "directories": {
       "output": "dist"
     },
@@ -29,7 +29,12 @@
     "mac": {
       "target": "dmg",
       "category": "public.app-category.utilities",
-      "icon": "build/icon.icns"
+      "icon": "build/icon.icns",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "extendInfo": {
+        "CFBundleDisplayName": "Médias Rename"
+      }
     },
     "linux": {
       "target": [

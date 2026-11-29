@@ -32,9 +32,9 @@ l'application, il n'y a rien à installer à côté.
 
 | Système | Fichier | Installation |
 | --- | --- | --- |
-| macOS (Intel et Apple Silicon) | `Médias Rename-x.y.z.dmg` | Ouvrir le `.dmg`, glisser l'app dans **Applications** |
-| Windows | `Médias Rename Setup x.y.z.exe` | Lancer l'installeur NSIS |
-| Linux (universel) | `Médias Rename-x.y.z.AppImage` | `chmod +x` puis exécuter |
+| macOS (Intel et Apple Silicon) | `Medias Rename-x.y.z.dmg` | Ouvrir le `.dmg`, glisser l'app dans **Applications** |
+| Windows | `Medias Rename Setup x.y.z.exe` | Lancer l'installeur NSIS |
+| Linux (universel) | `Medias Rename-x.y.z.AppImage` | `chmod +x` puis exécuter |
 | Linux (Debian / Ubuntu) | `medias-rename_x.y.z_amd64.deb` | `sudo dpkg -i medias-rename_*.deb` |
 
 ### Premier lancement
@@ -47,7 +47,7 @@ lancement.
   « l'application est endommagée » apparaît, lever la mise en quarantaine :
 
   ```bash
-  xattr -dr com.apple.quarantine "/Applications/Médias Rename.app"
+  xattr -dr com.apple.quarantine "/Applications/Medias Rename.app"
   ```
 
 - **Windows** : SmartScreen affiche « Windows a protégé votre ordinateur » →
