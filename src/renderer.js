@@ -243,3 +243,54 @@ runButton.addEventListener('click', async () => {
 });
 
 syncRunButton();
+
+/* ------------------------------------------------------------------ */
+/* Mise a jour                                                        */
+/* ------------------------------------------------------------------ */
+
+const updateBanner = field('update');
+const updateText = field('update-text');
+const updateAction = field('update-action');
+
+const showUpdate = async () => {
+    const update = await window.mediasRename.checkUpdate();
+
+    if (update === null) {
+        return;
+    }
+
+    updateText.textContent = `La version ${update.version} est disponible.`;
+    updateAction.textContent = update.downloadable ? 'Télécharger' : 'Voir la release';
+    updateBanner.classList.remove('is-hidden');
+
+    updateAction.addEventListener('click', async () => {
+        if (!update.downloadable) {
+            window.mediasRename.openReleasePage(update.page);
+            return;
+        }
+
+        updateAction.disabled = true;
+        updateText.textContent = `Téléchargement de la version ${update.version}…`;
+
+        try {
+            const result = await window.mediasRename.downloadUpdate();
+
+            updateText.textContent = result.quit
+                ? 'Installeur lancé, fermeture de l’application…'
+                : 'Téléchargé : ouvre le fichier pour installer la mise à jour.';
+            updateAction.classList.add('is-hidden');
+        } catch (error) {
+            updateText.textContent = `Échec du téléchargement : ${error.message}`;
+            updateAction.textContent = 'Réessayer';
+            updateAction.disabled = false;
+        }
+    });
+};
+
+window.mediasRename.onUpdateProgress((ratio) => {
+    updateText.textContent = `Téléchargement… ${Math.round(ratio * 100)} %`;
+});
+
+field('update-close').addEventListener('click', () => updateBanner.classList.add('is-hidden'));
+
+showUpdate();

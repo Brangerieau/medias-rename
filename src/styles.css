@@ -337,3 +337,40 @@ select.input {
 .console__line--warn {
     color: var(--danger);
 }
+
+/* ---------------------------------------------------------------- */
+/* Bandeau de mise a jour                                           */
+/* ---------------------------------------------------------------- */
+
+.update {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 20px;
+    background: color-mix(in srgb, var(--accent) 12%, var(--bg-panel));
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+
+.update.is-hidden,
+.update__action.is-hidden {
+    display: none;
+}
+
+.update__text {
+    flex: 1;
+    font-weight: 500;
+}
+
+.update__close {
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.update__close:hover {
+    color: var(--text);
+}

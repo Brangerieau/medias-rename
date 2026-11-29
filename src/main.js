@@ -1,7 +1,8 @@
-const { app, BrowserWindow, dialog, ipcMain } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
 const path = require('node:path');
 
 const { runPipeline } = require('./pipeline/run');
+const { checkForUpdate, downloadUpdate } = require('./updater');
 
 // Un seul traitement a la fois : le drapeau sert de signal d'arret cooperatif.
 let running = false;
@@ -58,6 +59,28 @@ ipcMain.handle('pipeline:run', async (event, options) => {
 
 ipcMain.on('pipeline:cancel', () => {
     cancelled = true;
+});
+
+ipcMain.handle('update:check', () => checkForUpdate());
+
+ipcMain.handle('update:download', async (event) => {
+    const result = await downloadUpdate((ratio) => {
+        if (!event.sender.isDestroyed()) {
+            event.sender.send('update:progress', ratio);
+        }
+    });
+
+    if (result.quit) {
+        setTimeout(() => app.quit(), 1500);
+    }
+
+    return result;
+});
+
+ipcMain.on('update:open-page', (_event, url) => {
+    if (typeof url === 'string' && url.startsWith('https://github.com/')) {
+        shell.openExternal(url);
+    }
 });
 
 app.whenReady().then(() => {
