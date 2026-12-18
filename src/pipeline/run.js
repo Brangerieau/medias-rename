@@ -14,25 +14,29 @@ const EXIFTOOL_BATCH = 200;
 /* Lecture des dates                                                  */
 /* ------------------------------------------------------------------ */
 
+// CreationDate (QuickTime Keys, ecrit par l'iPhone) porte l'heure locale de
+// prise de vue : il passe avant MediaCreateDate / CreateDate, stockes en UTC.
 const TAG_BY_OPTION = {
-    original: 'DateTimeOriginal',
-    media: 'MediaCreateDate',
-    create: 'CreateDate',
+    original: ['DateTimeOriginal'],
+    media: ['CreationDate', 'MediaCreateDate'],
+    create: ['CreationDate', 'CreateDate'],
 };
 
 // Un seul appel exiftool par lot : l'invoquer fichier par fichier coute
 // ~40 ms de demarrage de l'interpreteur Perl a chaque fois.
 const readDates = async (files, dateTags) => {
-    const tags = Object.entries(TAG_BY_OPTION)
+    const tags = [...new Set(Object.entries(TAG_BY_OPTION)
         .filter(([option]) => dateTags[option])
-        .map(([, tag]) => tag);
+        .flatMap(([, list]) => list))];
 
     const wanted = [...tags, 'FileModifyDate'];
     const byFile = new Map();
 
     for (let index = 0; index < files.length; index += EXIFTOOL_BATCH) {
         const chunk = files.slice(index, index + EXIFTOOL_BATCH);
-        const args = ['-json', '-charset', 'filename=utf8', ...wanted.map((tag) => `-${tag}`), ...chunk];
+        // QuickTimeUTC : les dates QuickTime sont en UTC, exiftool les rend en heure locale.
+        // Pas sur copyMetadata : l'option y changerait aussi la conversion a l'ecriture.
+        const args = ['-json', '-api', 'QuickTimeUTC=1', '-charset', 'filename=utf8', ...wanted.map((tag) => `-${tag}`), ...chunk];
         const stdout = await runExiftool(args, { tolerant: true });
 
         let parsed;

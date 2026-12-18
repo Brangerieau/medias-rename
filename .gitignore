@@ -24,3 +24,7 @@ dist/
 Thumbs.db
 ehthumbs.db
 desktop.ini
+
+# Claude
+.claude/agent-memory/
+.claude-work/

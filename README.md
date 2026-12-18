@@ -127,8 +127,8 @@ le sort de l'original (conservé à côté, laissé en place, ou supprimé), le 
 des métadonnées EXIF, et l'ignorance des HEIC déjà convertis.
 
 **3 · Date de référence** — l'ordre de priorité des tags interrogés :
-`DateTimeOriginal`, puis `MediaCreateDate`, puis `CreateDate`, et en dernier
-recours la date de modification du fichier. Les fichiers sans date exploitable
+`DateTimeOriginal`, puis `CreationDate` (vidéos iPhone, heure locale), puis
+`MediaCreateDate`, puis `CreateDate`, et en dernier recours la date de modification du fichier. Les fichiers sans date exploitable
 sont soit laissés en place, soit regroupés dans un dossier « sans date ».
 
 **4 · Renommage** — le modèle de nom des dossiers (`jour DDMM`, `AAAA/MM`,
